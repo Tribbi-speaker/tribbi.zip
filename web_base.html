@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN"
+	"http:/www.w3.org/tr/rec-html40/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>documento web-base</title>
+<style>
+p, li{ font-family: courier, arial; color: rgb(0,0,128); text-align: justify }
+</style>
+</head>
+
+<body>
+
+<form action="" method="post" enctype="text/plain">
+<p>Usuario: <input type="text" name="nombre" size="25"></p>
+<p>Contraseña: <input type="password" name="contra" size="25">
+Otra vez la Contraseña: <input type="password" name="contra2" size="25"></p>
+<p>Apellidos:<input type="text" name="ap" size="50"></p>
+<p>Nombre:<input type="text" name="Nombre" size="25"></p>
+<p>Edad:<input type="text" name="edad" size="3"> Teléfono: <input type="text" name="telf"></p>
+<p>Año:<input id="año" type="text" name="año" size="4"> mes:<input id="mes" type="text" name="mes" size="2">dia:<input id="dia" type="text" name="dia" size="2"></p>
+<p>Dirección de correo electrónico:<input type="text" name="email" size="20"></p>
+<p>¿Como llegó hasta aquí?<select name="Vias" size="1"></p>
+
+	<option>Al azar</option>
+	<option>Alguien le indico el URI de la pagina</option>
+	<option>A través de un programa buscador</option>
+	<option>Mediante un enlace desde otra página</option>
+</select></p>
+
+<p>¿desearía más información sobre: ?</p>
+	<blockquote>
+		<p><input type="checkbox" name="opcion" value="on"> Material audiovisual<br></p>
+		<p><input type="checkbox" name="opcion" value="on"> Textos electrónicos<br></p>
+		<p><input type="checkbox" name="opcion" value="on"> Libros de texto<br></p>
+		<p><input type="checkbox" name="opcion" value="on"> Diseños curriculares<br></p>
+		<p><input type="checkbox" name="opcion" value="on"> Legislación Educativa<br></p>
+
+	</blockquote>
+<p>pulsa</p>
+<p>Listado de descuentos por:</p>
+<ol>
+<li>Familia numerosa Categoria Especial 5 +</li>
+<li>Familia numerosa Categoria General 4</li>
+<li>Discapacidad grado 3.</li>
+<li>Discapacidad grado 4.</li>
+<li>Discapacidad grado 5.</li>
+</ol>
+<hr>
+<p>¿estado civil?</p>
+	<blockquote id = "contenedorRadios">
+		<p><input type="radio" name="estado" value="casado">casado</p>
+		<p><input type="radio" name="estado" value="soltero">soltero</p>
+
+	</blockquote>
+<p><input type="submit" id="btnEnviar" value="Enviar"> <input type="reset" value="borrar"> <p><input type="submit" id="btnadd" value="Añadir"></p>
+
+<hr>
+</form>
+
+<script>
+	const boton = document.getElementById('btnEnviar');
+	boton.addEventListener('click', vercheck);
+
+	function vercheck(){
+		const opcSelect = document.querySelector('input[name="estado"]:checked');
+	if (opcSelect != null) {
+		alert("Has elegido " + opcSelect.value);
+	} else {
+		alert("No has marcado nada, pardal")
+	}
+	
+	};
+
+	const botonAdd = document.getElementById('btnadd');
+	botonAdd.addEventListener('click', nuevaOpc);
+
+	function nuevaOpc (){
+		const nuevaOpc = prompt("Introducta nuevo estado a añadir");
+		const parrafo = document.createElement('p');
+		const radio = document.createElement('input');
+		radio.type = 'radio';
+		radio.name = 'estado';
+		radio.value = nuevaOpc.toLowerCase();
+		const texto = document.createTextNode (' ' + nuevaOpc);
+		parrafo.appendChild(radio);
+		parrafo.appendChild(texto);
+		const contenedor = document.getElementById('contenedorRadios');
+		contenedor.appendChild(parrafo);
+
+		alert ("¡Opcion " + nuevvaOpc + " añadida correctamente!");
+	}
+</script>
+
+
+
+<p>Pulsa para ver información.</p>
+
+<div id="informacion" style="border:thin solid silver; padding:.5em"></div>
+<p>Lorem ipsum dolor sit amet, <a href="http://prueba">consectetuer adipiscing elit</a>. Sed mattis enim vitae orci. Phasellus libero. Maecenas nisl arcu, consequat congue, commodo nec, commodo ultricies, turpis. Quisque sapien nunc, posuere vitae, rutrum et, luctus at, pede. Pellentesque massa ante, ornare id, aliquam vitae, ultrices porttitor, pede. Nullam sit amet nisl elementum elit convallis malesuada. Phasellus magna sem, semper quis, faucibus ut, rhoncus non, mi. <a href="http://prueba2">Fusce porta</a>. Duis pellentesque, felis eu adipiscing ullamcorper, odio urna consequat arcu, at posuere ante quam non dolor. Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Duis scelerisque. Donec lacus neque, vehicula in, eleifend vitae, venenatis ac, felis. Donec arcu. Nam sed tortor nec ipsum aliquam ullamcorper. Duis accumsan metus eu urna. Aenean vitae enim. Integer lacus. Vestibulum venenatis erat eu odio. Praesent id metus.</p>
+ 
+<p>Aenean at nisl. Maecenas egestas dapibus odio. <a href="http://prueba">Vestibulum ante </a>ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Proin consequat auctor diam. <a href="http://prueba">Ut bibendum blandit est</a>. Curabitur vestibulum. Nunc malesuada porttitor sapien. Aenean a lacus et metus venenatis porta. Suspendisse cursus, sem non dapibus tincidunt, lorem magna porttitor felis, id sodales dolor dolor sed urna. Sed rutrum nulla vitae tellus. Sed quis eros nec lectus tempor lacinia. Aliquam nec lectus nec neque aliquet dictum. Etiam <a href="http://prueba3">consequat sem quis massa</a>. Donec aliquam euismod diam. In magna massa, mattis id, pellentesque sit amet, porta sit amet, lectus. Curabitur posuere. Aliquam in elit. Fusce condimentum, arcu in scelerisque lobortis, ante arcu scelerisque mi, at cursus mi risus sed tellus.</p>
+ 
+<p>Donec sagittis, nibh nec ullamcorper tristique, pede velit feugiat massa, at sollicitudin justo tellus vitae justo. Vestibulum aliquet, nulla sit amet imperdiet suscipit, nunc erat laoreet est, a <a href="http://prueba2">aliquam leo odio sed sem</a>. Quisque eget eros vehicula diam euismod tristique. Ut dui. Donec in metus sed risus laoreet sollicitudin. Proin et nisi non arcu sodales hendrerit. In sem. Cras id augue eu lorem dictum interdum. Donec pretium. Proin <a href="http://prueba4">egestas</a> adipiscing ligula. Duis iaculis laoreet turpis. Mauris mollis est sit amet diam. Curabitur hendrerit, eros quis malesuada tristique, ipsum odio euismod tortor, a vestibulum nisl mi at odio. <a href="http://prueba4">Sed non lectus non est pellentesque</a> auctor.</p>
+<p>Vocales.</p>
+</body>
+</html>
